@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JMG Home Improvements | Quality You Can Trust</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background: #ffffff; 
+    color: #2d3748; 
+    line-height: 1.6; 
+  }
+  .wrapper { max-width: 1200px; margin: 0 auto; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: #1a365d;
+    padding: 14px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: 0.2s;
+  }
+  .nav-links a:hover {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+  .nav-cta {
+    background: #e53e3e !important;
+    color: #fff !important;
+  }
+  .nav-cta:hover {
+    background: #c53030 !important;
+  }
+
+  /* ===== LANGUAGE TOGGLE ===== */
+  .lang-bar {
+    background: #2c5282;
+    padding: 10px 30px;
+    text-align: right;
+  }
+  .lang-btn {
+    display: inline-block;
+    padding: 5px 16px;
+    margin-left: 6px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+  }
+  .lang-btn.active {
+    background: #e53e3e;
+    border-color: #e53e3e;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(rgba(26,54,93,0.75), rgba(26,54,93,0.75)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 100px 30px;
+    text-align: center;
+    color: #fff;
+  }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  }
+  .hero p {
+    font-size: 20px;
+    opacity: 0.92;
+    margin-bottom: 30px;
+    font-weight: 300;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .hero-badge {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .btn-red {
+    display: inline-block;
+    background: #e53e3e;
+    color: #fff;
+    padding: 16px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 6px 20px rgba(229,62,62,0.4);
+    transition: 0.2s;
+  }
+  .btn-red:hover {
+    background: #c53030;
+    transform: translateY(-2px);
+  }
+  .btn-white {
+    display: inline-block;
+    background: #fff;
+    color: #1a365d;
+    padding: 16px 36px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    margin-left: 10px;
+    transition: 0.2s;
+  }
+  .btn-white:hover {
+    background: #f7fafc;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { padding: 60px 30px; }
+  .section-alt { background: #f7fafc; }
+  .section h2 {
+    color: #1a365d;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 800;
+  }
+  .section h3 {
+    color: #1a365d;
+    font-size: 22px;
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .service-card {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    background: #fff;
+    transition: 0.3s;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  }
+  .service-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border: 0;
+  }
+  .service-info {
+    padding: 20px;
+  }
+  .service-info h4 {
+    color: #1a365d;
+    font-size: 17px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .service-info p {
+    font-size: 14px;
+    color: #718096;
+    margin: 0;
+  }
+
+  /* ===== ABOUT ===== */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .about-img {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .about-img img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+  }
+  .about-text p {
+    font-size: 16px;
+    color: #4a5568;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+  .about-stats {
+    display: flex;
+    gap: 30px;
+    margin-top: 24px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-number {
+    font-size: 32px;
+    font-weight: 800;
+    color: #e53e3e;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: #718096;
+    font-weight: 600;
+  }
+
+  /* ===== PORTFOLIO ===== */
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .portfolio-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    position: relative;
+  }
+  .portfolio-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s;
+  }
+  .portfolio-item:hover img {
+    transform: scale(1.05);
+  }
+  .portfolio-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(26,54,93,0.9));
+    padding: 40px 16px 16px;
+    color: #fff;
+  }
+  .portfolio-overlay h5 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .portfolio-overlay p {
+    font-size: 12px;
+    opacity: 0.85;
+    margin: 0;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .testimonial {
+    background: #fff;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    border-top: 4px solid #3182ce;
+  }
+  .testimonial-stars {
+    color: #f6ad55;
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .testimonial p {
+    font-size: 15px;
+    color: #4a5568;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a365d;
+  }
+  .testimonial-location {
+    font-size: 12px;
+    color: #718096;
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 900px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  .contact-info h3 {
+    margin-bottom: 20px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .contact-icon {
+    font-size: 22px;
+    width: 44px;
+    height: 44px;
+    background: #ebf8ff;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-item div h5 {
+    color: #1a365d;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .contact-item div p {
+    font-size: 14px;
+    color: #718096;
+    margin: 0;
+  }
+  .contact-form {
+    background: #fff;
+    padding: 32px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5568;
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #2d3748;
+    transition: 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    outline: none;
+    border-color: #3182ce;
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  .form-submit {
+    width: 100%;
+    background: #e53e3e;
+    color: #fff;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .form-submit:hover {
+    background: #c53030;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: #1a365d;
+    color: #fff;
+    padding: 50px 30px 20px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto 30px;
+  }
+  .footer-brand h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-weight: 800;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    opacity: 0.75;
+    line-height: 1.7;
+  }
+  .footer-col h5 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    margin-bottom: 8px;
+    transition: 0.2s;
+  }
+  .footer-col a:hover {
+    color: #fff;
+  }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 12px;
+    opacity: 0.5;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .hero p { font-size: 16px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .about-stats { justify-content: center; }
+    .btn-white { margin-left: 0; margin-top: 10px; }
+    .navbar { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">🏠 JMG Home Improvements</div>
+  <div class="nav-links">
+    <a href="#services" data-en="Services" data-es="Servicios">Services</a>
+    <a href="#about" data-en="About" data-es="Nosotros">About</a>
+    <a href="#portfolio" data-en="Portfolio" data-es="Portafolio">Portfolio</a>
+    <a href="#testimonials" data-en="Reviews" data-es="Reseñas">Reviews</a>
+    <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    <a href="#contact" class="nav-cta" data-en="Free Estimate" data-es="Cotización Gratis">Free Estimate</a>
+  </div>
+</nav>
+
+<!-- ===== LANGUAGE TOGGLE ===== -->
+<div class="lang-bar">
+  <a href="#" class="lang-btn active" onclick="switchLang('en');return false;" id="btn-en">🇺🇸 English</a>
+  <a href="#" class="lang-btn" onclick="switchLang('es');return false;" id="btn-es">🇪🇸 Español</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-badges">
+    <span class="hero-badge" data-en="Licensed & Insured" data-es="Licenciado y Asegurado">Licensed & Insured</span>
+    <span class="hero-badge" data-en="15+ Years Experience" data-es="15+ Años de Experiencia">15+ Years Experience</span>
+    <span class="hero-badge" data-en="Free Estimates" data-es="Estimados Gratis">Free Estimates</span>
+  </div>
+  <h1 data-en="Transform Your Home With Quality & Trust" data-es="Transforma Tu Hogar Con Calidad y Confianza">Transform Your Home With Quality & Trust</h1>
+  <p data-en="Expert roofing, siding, windows, and kitchen & bath remodeling. Serving homeowners with dedication and craftsmanship." data-es="Expertos en techos, siding, ventanas y remodelación de cocina y baño. Atendiendo hogares con dedicación y artesanía.">Expert roofing, siding, windows, and kitchen & bath remodeling. Serving homeowners with dedication and craftsmanship.</p>
+  <div>
+    <a href="#contact" class="btn-red" data-en="📧 Get Free Estimate" data-es="📧 Cotización Gratis">📧 Get Free Estimate</a>
+    <a href="tel:+15551234567" class="btn-white" data-en="📞 Call Now" data-es="📞 Llama Ahora">📞 Call Now</a>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section section-alt" id="services">
+  <h2 data-en="Our Services" data-es="Nuestros Servicios">Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Kitchen & Bath">
+      <div class="service-info">
+        <h4 data-en="Kitchen & Bath Remodeling" data-es="Remodelación de Cocina y Baño">Kitchen & Bath Remodeling</h4>
+        <p data-en="Modern designs, quality materials, and expert installation for your most-used spaces." data-es="Diseños modernos, materiales de calidad e instalación experta para tus espacios más usados.">Modern designs, quality materials, and expert installation for your most-used spaces.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" alt="Roofing & Siding">
+      <div class="service-info">
+        <h4 data-en="Roofing & Siding" data-es="Techos y Siding">Roofing & Siding</h4>
+        <p data-en="Durable protection against the elements with top-grade materials and skilled craftsmanship." data-es="Protección duradera contra los elementos con materiales de primera y mano de obra calificada.">Durable protection against the elements with top-grade materials and skilled craftsmanship.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://kimi-web-img.moonshot.cn/img/images.contentstack.io/91dc9851fdc52e09ca1435f47124b0d443fd9a5f.jpg" alt="Windows & Doors">
+      <div class="service-info">
+        <h4 data-en="Windows & Doors" data-es="Ventanas y Puertas">Windows & Doors</h4>
+        <p data-en="Energy-efficient installations that enhance curb appeal and lower your utility bills." data-es="Instalaciones energéticamente eficientes que mejoran la apariencia y reducen tus facturas.">Energy-efficient installations that enhance curb appeal and lower your utility bills.</p>
+      </div>
+    </div>
+    <div class="service-card">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="General Contracting">
+      <div class="service-info">
+        <h4 data-en="General Contracting" data-es="Contratación General">General Contracting</h4>
+        <p data-en="Full-service home improvements from start to finish, handled by our dedicated crew." data-es="Mejoras para el hogar de servicio completo de principio a fin, manejadas por nuestro equipo dedicado.">Full-service home improvements from start to finish, handled by our dedicated crew.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <h2 data-en="About JMG Home Improvements" data-es="Sobre JMG Home Improvements">About JMG Home Improvements</h2>
+  <div class="about-grid">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80" alt="JMG Team">
+    </div>
+    <div class="about-text">
+      <p data-en="At JMG Home Improvements, we believe every homeowner deserves quality craftsmanship and honest service. With over 15 years of experience, we have built a reputation for delivering projects on time, on budget, and above expectations." data-es="En JMG Home Improvements, creemos que cada propietario merece artesanía de calidad y servicio honesto. Con más de 15 años de experiencia, hemos construido una reputación por entregar proyectos a tiempo, dentro del presupuesto y por encima de las expectativas.">At JMG Home Improvements, we believe every homeowner deserves quality craftsmanship and honest service. With over 15 years of experience, we have built a reputation for delivering projects on time, on budget, and above expectations.</p>
+      <p data-en="We are fully licensed and insured, and we stand behind every project with our satisfaction guarantee. From small repairs to full home renovations, we treat your home like it is our own." data-es="Estamos completamente licenciados y asegurados, y respaldamos cada proyecto con nuestra garantía de satisfacción. Desde pequeñas reparaciones hasta renovaciones completas, tratamos tu hogar como si fuera el nuestro.">We are fully licensed and insured, and we stand behind every project with our satisfaction guarantee. From small repairs to full home renovations, we treat your home like it is our own.</p>
+      <div class="about-stats">
+        <div class="stat">
+          <div class="stat-number">500+</div>
+          <div class="stat-label" data-en="Projects Done" data-es="Proyectos Hechos">Projects Done</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">15+</div>
+          <div class="stat-label" data-en="Years Exp." data-es="Años Exp.">Years Exp.</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">100%</div>
+          <div class="stat-label" data-en="Satisfaction" data-es="Satisfacción">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PORTFOLIO ===== -->
+<section class="section section-alt" id="portfolio">
+  <h2 data-en="Our Recent Projects" data-es="Nuestros Proyectos Recientes">Our Recent Projects</h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80" alt="Siding Project">
+      <div class="portfolio-overlay">
+        <h5 data-en="Complete Siding Replacement" data-es="Reemplazo Completo de Siding">Complete Siding Replacement</h5>
+        <p data-en="Vinyl siding installation" data-es="Instalación de siding de vinilo">Vinyl siding installation</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80" alt="Bathroom Project">
+      <div class="portfolio-overlay">
+        <h5 data-en="Luxury Bathroom Remodel" data-es="Remodelación de Baño de Lujo">Luxury Bathroom Remodel</h5>
+        <p data-en="Custom tile & fixtures" data-es="Azulejos y accesorios personalizados">Custom tile & fixtures</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1556909114-44e3e70034e2?w=600&q=80" alt="Kitchen Project">
+      <div class="portfolio-overlay">
+        <h5 data-en="Modern Kitchen Upgrade" data-es="Actualización de Cocina Moderna">Modern Kitchen Upgrade</h5>
+        <p data-en="Cabinetry & countertops" data-es="Gabinetes y encimeras">Cabinetry & countertops</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=600&q=80" alt="Roofing Project">
+      <div class="portfolio-overlay">
+        <h5 data-en="Full Roof Replacement" data-es="Reemplazo Completo de Techo">Full Roof Replacement</h5>
+        <p data-en="Asphalt shingles" data-es="Tejas de asfalto">Asphalt shingles</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://kimi-web-img.moonshot.cn/img/www.dakowindows.com/01aa116306070c35d1948c440c00adf80538aadb.jpg" alt="Windows Project">
+      <div class="portfolio-overlay">
+        <h5 data-en="Energy-Efficient Windows" data-es="Ventanas Eficientes">Energy-Efficient Windows</h5>
+        <p data-en="Double-pane installation" data-es="Instalación de doble panel">Double-pane installation</p>
+      </div>
+    </div>
+    <div class="portfolio-item">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80" alt="Deck Project">
+      <div class="portfolio-overlay">
+        <h5 data-en="Custom Deck Build" data-es="Construcción de Deck Personalizado">Custom Deck Build</h5>
+        <p data-en="Composite decking" data-es="Decking compuesto">Composite decking</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section" id="testimonials">
+  <h2 data-en="What Our Clients Say" data-es="Lo Que Dicen Nuestros Clientes">What Our Clients Say</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p data-en="JMG transformed our outdated kitchen into a modern masterpiece. The crew was professional, clean, and finished ahead of schedule. Highly recommend!" data-es="JMG transformó nuestra cocina anticuada en una obra maestra moderna. El equipo fue profesional, limpio y terminó antes de lo previsto. ¡Altamente recomendado!">JMG transformed our outdated kitchen into a modern masterpiece. The crew was professional, clean, and finished ahead of schedule. Highly recommend!</p>
+      <div class="testimonial-author">Maria G.</div>
+      <div class="testimonial-location" data-en="Homeowner, Texas" data-es="Propietaria, Texas">Homeowner, Texas</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p data-en="We had our entire roof replaced after storm damage. JMG handled the insurance paperwork and the installation was flawless. Great communication throughout." data-es="Reemplazamos todo el techo después de daños por tormenta. JMG manejó el papeleo del seguro y la instalación fue impecable. Gran comunicación durante todo el proceso.">We had our entire roof replaced after storm damage. JMG handled the insurance paperwork and the installation was flawless. Great communication throughout.</p>
+      <div class="testimonial-author">Robert T.</div>
+      <div class="testimonial-location" data-en="Homeowner, Florida" data-es="Propietario, Florida">Homeowner, Florida</div>
+    </div>
+    <div class="testimonial">
+      <div class="testimonial-stars">★★★★★</div>
+      <p data-en="The new windows and siding completely changed the look of our home. Our energy bills dropped significantly. JMG delivered exactly what they promised." data-es="Las nuevas ventanas y siding cambiaron por completo el aspecto de nuestra casa. Nuestras facturas de energía bajaron significativamente. JMG entregó exactamente lo que prometieron.">The new windows and siding completely changed the look of our home. Our energy bills dropped significantly. JMG delivered exactly what they promised.</p>
+      <div class="testimonial-author">Jennifer & Mike L.</div>
+      <div class="testimonial-location" data-en="Homeowners, California" data-es="Propietarios, California">Homeowners, California</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section section-alt" id="contact">
+  <h2 data-en="Get Your Free Estimate" data-es="Obtén Tu Cotización Gratis">Get Your Free Estimate</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3 data-en="Let's Talk About Your Project" data-es="Hablemos de Tu Proyecto">Let's Talk About Your Project</h3>
+      <p style="font-size:15px;color:#4a5568;line-height:1.7;margin-bottom:24px;" data-en="Ready to start your home improvement project? Fill out the form and we will get back to you within 24 hours with a free, no-obligation estimate." data-es="¿Listo para comenzar tu proyecto de mejora del hogar? Completa el formulario y te responderemos en menos de 24 horas con una estimación gratuita y sin compromiso.">Ready to start your home improvement project? Fill out the form and we will get back to you within 24 hours with a free, no-obligation estimate.</p>
+
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h5 data-en="Email" data-es="Correo">Email</h5>
+          <p>info@jmgimprovements.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <h5 data-en="Phone" data-es="Teléfono">Phone</h5>
+          <p>(555) 123-4567</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h5 data-en="Service Area" data-es="Área de Servicio">Service Area</h5>
+          <p data-en="Serving all surrounding areas" data-es="Atendiendo todas las áreas cercanas">Serving all surrounding areas</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <h5 data-en="Hours" data-es="Horario">Hours</h5>
+          <p data-en="Mon - Sat: 7:00 AM - 6:00 PM" data-es="Lun - Sáb: 7:00 AM - 6:00 PM">Mon - Sat: 7:00 AM - 6:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-group">
+          <label data-en="Full Name" data-es="Nombre Completo">Full Name</label>
+          <input type="text" name="name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label data-en="Phone Number" data-es="Número de Teléfono">Phone Number</label>
+          <input type="tel" name="phone" required placeholder="(555) 123-4567">
+        </div>
+        <div class="form-group">
+          <label data-en="Email Address" data-es="Correo Electrónico">Email Address</label>
+          <input type="email" name="email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label data-en="Service Needed" data-es="Servicio Requerido">Service Needed</label>
+          <select name="service" required>
+            <option value="" data-en="Select a service..." data-es="Selecciona un servicio...">Select a service...</option>
+            <option value="roofing" data-en="Roofing" data-es="Techos">Roofing</option>
+            <option value="siding" data-en="Siding" data-es="Siding">Siding</option>
+            <option value="windows" data-en="Windows & Doors" data-es="Ventanas y Puertas">Windows & Doors</option>
+            <option value="kitchen" data-en="Kitchen Remodel" data-es="Remodelación de Cocina">Kitchen Remodel</option>
+            <option value="bathroom" data-en="Bathroom Remodel" data-es="Remodelación de Baño">Bathroom Remodel</option>
+            <option value="general" data-en="General Contracting" data-es="Contratación General">General Contracting</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-en="Project Details" data-es="Detalles del Proyecto">Project Details</label>
+          <textarea name="message" placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button type="submit" class="form-submit" data-en="Send Request" data-es="Enviar Solicitud">Send Request</button>
+      </form>
+      <p style="font-size:11px;color:#718096;text-align:center;margin-top:12px;" data-en="Your information is protected and will never be shared." data-es="Tu información está protegida y nunca será compartida.">Your information is protected and will never be shared.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>🏠 JMG Home Improvements</h3>
+      <p data-en="Quality craftsmanship you can trust. Serving homeowners with dedication, integrity, and results that last." data-es="Artesanía de calidad en la que puedes confiar. Atendiendo hogares con dedicación, integridad y resultados que perduran.">Quality craftsmanship you can trust. Serving homeowners with dedication, integrity, and results that last.</p>
+    </div>
+    <div class="footer-col">
+      <h5 data-en="Services" data-es="Servicios">Services</h5>
+      <a href="#services" data-en="Roofing" data-es="Techos">Roofing</a>
+      <a href="#services" data-en="Siding" data-es="Siding">Siding</a>
+      <a href="#services" data-en="Windows & Doors" data-es="Ventanas y Puertas">Windows & Doors</a>
+      <a href="#services" data-en="Kitchen & Bath" data-es="Cocina y Baño">Kitchen & Bath</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-en="Company" data-es="Empresa">Company</h5>
+      <a href="#about" data-en="About Us" data-es="Sobre Nosotros">About Us</a>
+      <a href="#portfolio" data-en="Our Work" data-es="Nuestro Trabajo">Our Work</a>
+      <a href="#testimonials" data-en="Reviews" data-es="Reseñas">Reviews</a>
+      <a href="#contact" data-en="Contact" data-es="Contacto">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-en="Legal" data-es="Legal">Legal</h5>
+      <a href="#" data-en="Privacy Policy" data-es="Política de Privacidad">Privacy Policy</a>
+      <a href="#" data-en="Terms of Service" data-es="Términos de Servicio">Terms of Service</a>
+      <a href="#" data-en="Cookie Policy" data-es="Política de Cookies">Cookie Policy</a>
+      <a href="#" data-en="Accessibility" data-es="Accesibilidad">Accessibility</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 JMG Home Improvements. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span>
+  </div>
+</footer>
+
+</div><!-- /wrapper -->
+
+<!-- ===== LANGUAGE SWITCHER ===== -->
+<script>
+function switchLang(lang) {
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+  var elements = document.querySelectorAll('[data-en][data-es]');
+  for (var i = 0; i < elements.length; i++) {
+    var el = elements[i];
+    if (lang === 'es') {
+      el.innerHTML = el.getAttribute('data-es');
+    } else {
+      el.innerHTML = el.getAttribute('data-en');
+    }
+  }
+  document.documentElement.lang = lang;
+}
+</script>
+
+</body>
+</html>
